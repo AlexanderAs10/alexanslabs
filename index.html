@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlexansLabs</title>
+
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  font-family:'Segoe UI',sans-serif;
+  background:url('https://images.unsplash.com/photo-1518770660439-4636190af475') no-repeat center/cover;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* overlay */
+body::after {
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(15,23,42,0.85);
+  top:0;left:0;
+  z-index:-1;
+}
+
+/* animasi bg */
+body::before {
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,#9333ea33,transparent 70%);
+  animation:moveBg 10s linear infinite;
+  z-index:-2;
+}
+
+@keyframes moveBg {
+  0%{transform:translate(0,0);}
+  50%{transform:translate(-25%,-25%);}
+  100%{transform:translate(0,0);}
+}
+
+header {
+  text-align:center;
+  padding:100px 20px;
+}
+
+h1 {
+  font-size:48px;
+  background:linear-gradient(90deg,#9333ea,#3b82f6);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+#bio {margin-top:15px;opacity:0.8;}
+
+button {
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(90deg,#9333ea,#3b82f6);
+  color:white;
+  cursor:pointer;
+}
+
+button:hover {
+  transform:scale(1.1);
+  box-shadow:0 0 20px #9333ea;
+}
+
+section {
+  padding:60px 20px;
+  max-width:900px;
+  margin:auto;
+}
+
+.card {
+  background:rgba(30,41,59,0.7);
+  padding:20px;
+  margin:15px 0;
+  border-radius:10px;
+  transition:0.3s;
+  cursor:pointer;
+}
+
+.card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 0 15px #9333ea;
+}
+
+/* scroll anim */
+.hidden {
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.7s;
+}
+
+.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+footer {
+  text-align:center;
+  padding:20px;
+  opacity:0.6;
+}
+
+/* particles */
+#particles-js {
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-3;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<header class="hidden">
+  <h1>AlexansLabs</h1>
+  <p id="bio"></p>
+
+  <button onclick="copyText()">Copy Bio</button>
+  <button onclick="downloadCV()">Download CV</button>
+
+  <p style="margin-top:10px;opacity:0.6;">
+    Innovate • Build • Create 🚀
+  </p>
+</header>
+
+<section class="hidden">
+  <h2>👨‍💻 About Me</h2>
+  <div class="card">
+    Saya adalah developer yang fokus pada pengembangan web, game edukasi, dan aplikasi berbasis teknologi pendidikan.
+  </div>
+</section>
+
+<section class="hidden">
+  <h2>🚀 Skills</h2>
+  <div class="card">🌐 Web Development</div>
+  <div class="card">🎮 Game Development</div>
+  <div class="card">📱 App Development</div>
+  <div class="card">🎨 Design</div>
+</section>
+
+<section class="hidden">
+  <h2>📂 Projects</h2>
+  <div class="card" onclick="openProject('https://sites.google.com/view/loginpagesekolah/login')">
+    Game Edukasi
+  </div>
+  <div class="card">Website</div>
+  <div class="card">Aplikasi Android</div>
+</section>
+
+<section class="hidden">
+  <h2>📞 Contact</h2>
+  <div class="card" onclick="openProject('https://github.com/AlexansCodeTech')">
+  GitHub: AlexansCodeTech
+</div>
+
+<div class="card" onclick="openProject('https://instagram.com/alexansss')">
+  Instagram: @alexansss
+</div>
+
+<div class="card" onclick="openProject('mailto:alexanss552@gmail.com')">
+  Email: alexanss552@gmail.com
+</div>
+
+<div class="card" onclick="openProject('https://tiktok.com/@myzenith_shop')">
+  TikTok: @myzenith_shop
+</div>
+  <div class="card">Instagram: @alexansss</div>
+  <div class="card">Email: alexanss552@gmail.com</div>
+  <div class="card">Tiktok: @myzenith_shop</div>
+</section>
+
+<section class="hidden">
+  <h2>📄 Dokumen</h2>
+  <div class="card" onclick="openProject('cv.pdf')">📄 Download CV</div>
+  <div class="card" onclick="openProject('haki.pdf')">🏆 Hak Cipta EDUTIK</div>
+</section>
+
+<footer class="hidden">
+  © 2026 AlexansLabs
+</footer>
+
+<script>
+/* typing */
+const text="Crafting Web, Apps & Educational Technology | Developer | Game Creator | App Builder";
+let i=0;
+function typing(){
+  if(i<text.length){
+    document.getElementById("bio").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typing,40);
+  }
+}
+typing();
+
+/* fungsi */
+function copyText(){
+  navigator.clipboard.writeText(text);
+  alert("Bio berhasil di-copy!");
+}
+
+function openProject(link){
+  window.open(link,"_blank");
+}
+function downloadCV(){
+  window.open("cv.pdf", "_blank");
+}
+
+/* scroll anim */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    } else {
+      entry.target.classList.remove("show");
+    }
+  });
+});
+document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+</script>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script>
+particlesJS("particles-js",{
+  particles:{
+    number:{value:80},
+    color:{value:["#9333ea","#3b82f6"]},
+    shape:{type:"circle"},
+    opacity:{value:0.5},
+    size:{value:3},
+    move:{enable:true,speed:2}
+  },
+  interactivity:{
+    events:{onhover:{enable:true,mode:"repulse"}}
+  }
+});
+</script>
+
+</body>
+</html>
